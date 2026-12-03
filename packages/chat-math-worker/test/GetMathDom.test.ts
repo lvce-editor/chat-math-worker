@@ -7,21 +7,15 @@ import { getMathBlockDom } from '../src/parts/GetMathBlockDom/GetMathBlockDom.ts
 import { getMathInlineDom } from '../src/parts/GetMathInlineDom/GetMathInlineDom.ts'
 
 const getClassNames = (nodes: readonly VirtualDomNode[]): readonly string[] => {
-  return nodes.flatMap((node) => {
-    if ('className' in node && typeof node.className === 'string') {
-      return [node.className]
-    }
-    return []
-  })
+  return nodes
+    .filter((node): node is VirtualDomNode & { readonly className: string } => 'className' in node && typeof node.className === 'string')
+    .map((node) => node.className)
 }
 
 const getTextNodes = (nodes: readonly VirtualDomNode[]): readonly string[] => {
-  return nodes.flatMap((node) => {
-    if ('text' in node && typeof node.text === 'string') {
-      return [node.text]
-    }
-    return []
-  })
+  return nodes
+    .filter((node): node is VirtualDomNode & { readonly text: string } => 'text' in node && typeof node.text === 'string')
+    .map((node) => node.text)
 }
 
 const expectKatexNodes = (nodes: readonly VirtualDomNode[]): void => {

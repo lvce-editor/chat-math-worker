@@ -5,21 +5,15 @@ import { expect, test } from '@jest/globals'
 import { renderMath } from '../src/parts/RenderMath/RenderMath.ts'
 
 const getClassNames = (nodes: readonly VirtualDomNode[]): readonly string[] => {
-  return nodes.flatMap((node) => {
-    if ('className' in node && typeof node.className === 'string') {
-      return [node.className]
-    }
-    return []
-  })
+  return nodes
+    .filter((node): node is VirtualDomNode & { readonly className: string } => 'className' in node && typeof node.className === 'string')
+    .map((node) => node.className)
 }
 
 const getTextNodes = (nodes: readonly VirtualDomNode[]): readonly string[] => {
-  return nodes.flatMap((node) => {
-    if ('text' in node && typeof node.text === 'string') {
-      return [node.text]
-    }
-    return []
-  })
+  return nodes
+    .filter((node): node is VirtualDomNode & { readonly text: string } => 'text' in node && typeof node.text === 'string')
+    .map((node) => node.text)
 }
 
 test('renderMath renders inline expressions to virtual dom with a single root', () => {
