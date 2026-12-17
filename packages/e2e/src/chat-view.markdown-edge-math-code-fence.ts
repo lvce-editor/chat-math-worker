@@ -4,17 +4,18 @@ export const name = 'chat-view.markdown-edge-math-code-fence'
 
 export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
   await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
-  await Command.execute('Chat.registerMockResponse', { text: '```ts\nconst formula = "$x^2$"\n```' })
+  await Chat.registerMockResponse({ text: '```ts\nconst formula = "$x^2$"\n```' })
   await Chat.handleInput('math in code fence')
 
   await Chat.handleSubmit()
-  await Command.execute('Chat.rerender')
+  await Chat.rerender()
 
   const messages = Locator('.ChatMessages .Message')
   const codeBlocks = Locator('.ChatMessages .Message pre code')

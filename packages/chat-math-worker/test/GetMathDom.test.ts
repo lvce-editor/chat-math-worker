@@ -6,6 +6,8 @@ import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { getMathBlockDom } from '../src/parts/GetMathBlockDom/GetMathBlockDom.ts'
 import { getMathInlineDom } from '../src/parts/GetMathInlineDom/GetMathInlineDom.ts'
 
+const nonBreakingSpace = '\u{A0}'
+
 const getClassNames = (nodes: readonly VirtualDomNode[]): readonly string[] => {
   return nodes
     .filter((node): node is VirtualDomNode & { readonly className: string } => 'className' in node && typeof node.className === 'string')
@@ -77,7 +79,7 @@ test('getMathInlineDom renders text commands without falling back', () => {
     className: ClassNames.MarkdownMathInline,
     type: VirtualDomElements.Span,
   })
-  expect(getTextNodes(result).map((text) => text.replaceAll('\u{A0}', ' '))).toContain('hello world')
+  expect(getTextNodes(result).map((text) => text.replaceAll(nonBreakingSpace, ' '))).toContain('hello world')
 })
 
 test('getMathInlineDom falls back to single-dollar text for invalid inline math', () => {
@@ -175,7 +177,7 @@ test('getMathBlockDom renders text content expressions without fallback', () => 
     className: ClassNames.MarkdownMathBlock,
     type: VirtualDomElements.Div,
   })
-  expect(getTextNodes(result).map((text) => text.replaceAll('\u{A0}', ' '))).toContain('hello world')
+  expect(getTextNodes(result).map((text) => text.replaceAll(nonBreakingSpace, ' '))).toContain('hello world')
 })
 
 test('getMathBlockDom falls back to fenced math text for invalid input', () => {

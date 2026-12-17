@@ -25,4 +25,11 @@ export default defineConfig([
       'virtual-dom/secure-links': 'off',
     },
   },
+  {
+    // @lvce-editor/test-with-playwright-worker 16.2.0 pins @playwright/test 1.59.1; the override keeps the 1.64.1 needed for Node 26.
+    files: ['package.json'],
+    rules: {
+      'eslint-config/no-overrides': 'off',
+    },
+  },
 ])
