@@ -4,6 +4,8 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { expect, test } from '@jest/globals'
 import { renderMath } from '../src/parts/RenderMath/RenderMath.ts'
 
+const nonBreakingSpace = '\u{A0}'
+
 const getClassNames = (nodes: readonly VirtualDomNode[]): readonly string[] => {
   return nodes
     .filter((node): node is VirtualDomNode & { readonly className: string } => 'className' in node && typeof node.className === 'string')
@@ -39,7 +41,7 @@ test('renderMath renders text commands and preserves visible text', () => {
   const result = renderMath('\\text{hello world}', false)
 
   expect(result).toBeDefined()
-  expect(getTextNodes(result?.virtualDom ?? []).map((text) => text.replaceAll('\u{A0}', ' '))).toContain('hello world')
+  expect(getTextNodes(result?.virtualDom ?? []).map((text) => text.replaceAll(nonBreakingSpace, ' '))).toContain('hello world')
 })
 
 test('renderMath renders empty expressions', () => {
