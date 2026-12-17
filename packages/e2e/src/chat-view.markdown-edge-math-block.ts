@@ -6,19 +6,19 @@ export const name = 'chat-view.markdown-edge-math-block'
 // The editor fixture loads its published math worker without linking this workspace’s worker.
 export const skip = 1
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
-  await Command.execute('Chat.registerMockResponse', { text: 'For ax^2 + bx + c = 0:\n\n$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$' })
+  await Chat.registerMockResponse({ text: 'For ax^2 + bx + c = 0:\n\n$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$' })
   await Chat.handleInput('block math')
 
   await Chat.handleSubmit()
-  await Command.execute('Chat.rerender')
+  await Chat.rerender()
 
   const messages = Locator('.ChatMessages .Message')
   const blockMath = Locator('.ChatMessages .Message .MarkdownMathBlock')
