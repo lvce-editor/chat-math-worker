@@ -26,6 +26,13 @@ export default defineConfig([
     },
   },
   {
+    // Advisories are published independently of commits, so the bundled dependency audit needs a schedule.
+    files: ['.github/workflows/audit.yml'],
+    rules: {
+      'github-actions/on': 'off',
+    },
+  },
+  {
     // @lvce-editor/test-with-playwright-worker 16.2.0 pins @playwright/test 1.59.1; the override keeps the 1.64.1 needed for Node 26.
     files: ['package.json'],
     rules: {
