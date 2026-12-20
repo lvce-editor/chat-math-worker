@@ -26,6 +26,13 @@ export default defineConfig([
     },
   },
   {
+    // The TestApi type from @lvce-editor/test-worker is not deeply readonly.
+    files: ['packages/e2e/src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/prefer-readonly-parameter-types': 'off',
+    },
+  },
+  {
     // Advisories are published independently of commits, so the bundled dependency audit needs a schedule.
     files: ['.github/workflows/audit.yml'],
     rules: {
