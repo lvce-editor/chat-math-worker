@@ -8,11 +8,7 @@ export type MessageIntermediateNode =
   | MessageMathBlockNode
 
 export type MessageInlineNode =
-  | MessageInlineTextNode
-  | MessageInlineLinkNode
-  | MessageInlineBoldNode
-  | MessageInlineItalicNode
-  | MessageMathInlineNode
+  MessageInlineTextNode | MessageInlineLinkNode | MessageInlineBoldNode | MessageInlineItalicNode | MessageMathInlineNode
 
 export interface MessageInlineTextNode {
   readonly text: string
