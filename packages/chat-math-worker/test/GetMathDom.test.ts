@@ -21,7 +21,7 @@ const getTextNodes = (nodes: readonly VirtualDomNode[]): readonly string[] => {
 }
 
 const expectKatexNodes = (nodes: readonly VirtualDomNode[]): void => {
-  expect(getClassNames(nodes)).toEqual(expect.arrayContaining(['katex', 'katex-mathml', 'katex-html']))
+  expect(getClassNames(nodes)).toStrictEqual(expect.arrayContaining(['katex', 'katex-mathml', 'katex-html']))
 }
 
 test('getMathInlineDom renders valid inline math', () => {
@@ -31,7 +31,7 @@ test('getMathInlineDom renders valid inline math', () => {
     type: 'math-inline',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathInline,
     type: VirtualDomElements.Span,
@@ -58,12 +58,12 @@ test('getMathInlineDom renders valid display-mode inline math', () => {
     type: 'math-inline',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathInline,
     type: VirtualDomElements.Span,
   })
-  expect(getClassNames(result)).toEqual(expect.arrayContaining(['katex-display', 'katex', 'katex-mathml', 'katex-html']))
+  expect(getClassNames(result)).toStrictEqual(expect.arrayContaining(['katex-display', 'katex', 'katex-mathml', 'katex-html']))
   expect(getTextNodes(result)).toContain(expression)
 })
 
@@ -74,7 +74,7 @@ test('getMathInlineDom renders text commands without falling back', () => {
     type: 'math-inline',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathInline,
     type: VirtualDomElements.Span,
@@ -116,7 +116,7 @@ test('getMathInlineDom fallback preserves the original invalid command text', ()
     type: 'math-inline',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     expect.objectContaining({
       text: `$${input}$`,
     }),
@@ -130,7 +130,7 @@ test('getMathInlineDom renders empty math without fallback', () => {
     type: 'math-inline',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathInline,
     type: VirtualDomElements.Span,
@@ -145,12 +145,12 @@ test('getMathBlockDom renders valid block math', () => {
     type: 'math-block',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathBlock,
     type: VirtualDomElements.Div,
   })
-  expect(getClassNames(result)).toEqual(expect.arrayContaining(['katex-display', 'katex', 'katex-mathml', 'katex-html']))
+  expect(getClassNames(result)).toStrictEqual(expect.arrayContaining(['katex-display', 'katex', 'katex-mathml', 'katex-html']))
   expect(getTextNodes(result)).toContain(expression)
 })
 
@@ -172,7 +172,7 @@ test('getMathBlockDom renders text content expressions without fallback', () => 
     type: 'math-block',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathBlock,
     type: VirtualDomElements.Div,
@@ -187,7 +187,7 @@ test('getMathBlockDom falls back to fenced math text for invalid input', () => {
   })
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MarkdownMathBlock,
     type: VirtualDomElements.Div,

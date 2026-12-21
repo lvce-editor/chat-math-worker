@@ -5,19 +5,19 @@ import * as ParseHtmlToVirtualDom from '../src/parts/ParseHtmlToVirtualDom/Parse
 test('parseHtmlToVirtualDom should parse block and inline nodes', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<div class="card"><p>Hello <strong>World</strong></p></div>')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'card',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 2,
     type: VirtualDomElements.P,
   })
   expect(result[2]).toMatchObject({
     text: 'Hello ',
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Strong,
   })
@@ -29,7 +29,7 @@ test('parseHtmlToVirtualDom should parse block and inline nodes', () => {
 test('parseHtmlToVirtualDom should sanitize non-http href', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<a href="javascript:alert(1)">Open</a>')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     href: '#',
     type: VirtualDomElements.A,
@@ -39,7 +39,7 @@ test('parseHtmlToVirtualDom should sanitize non-http href', () => {
 test('parseHtmlToVirtualDom should sanitize data href', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">Open</a>')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     href: '#',
     type: VirtualDomElements.A,
@@ -49,7 +49,7 @@ test('parseHtmlToVirtualDom should sanitize data href', () => {
 test('parseHtmlToVirtualDom should keep img src attribute', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<img src="https://example.com/image.png" alt="Preview" />')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     src: 'https://example.com/image.png',
     type: VirtualDomElements.Img,
@@ -64,7 +64,7 @@ test.each([
 ])('parseHtmlToVirtualDom should sanitize %s img src', (_protocol, uri) => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom(`<img src="${uri}" />`)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     src: '#',
     type: VirtualDomElements.Img,
@@ -83,43 +83,43 @@ test('parseHtmlToVirtualDom should map table elements to virtual dom table types
     '<table><thead><tr><th>H</th></tr></thead><tbody><tr><td>C</td></tr></tbody><tfoot><tr><td>F</td></tr></tfoot></table>',
   )
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     type: VirtualDomElements.Table,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.THead,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Tr,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Th,
   })
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.TBody,
   })
-  expect(result[6]).toEqual({
+  expect(result[6]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Tr,
   })
-  expect(result[7]).toEqual({
+  expect(result[7]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Td,
   })
-  expect(result[9]).toEqual({
+  expect(result[9]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Tfoot,
   })
-  expect(result[10]).toEqual({
+  expect(result[10]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Tr,
   })
-  expect(result[11]).toEqual({
+  expect(result[11]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Td,
   })
@@ -128,11 +128,11 @@ test('parseHtmlToVirtualDom should map table elements to virtual dom table types
 test('parseHtmlToVirtualDom should map ul to ul type', () => {
   const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<ul><li>Item</li></ul>')
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Ul,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     type: VirtualDomElements.Li,
   })
