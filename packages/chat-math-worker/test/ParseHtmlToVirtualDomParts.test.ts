@@ -9,6 +9,8 @@ import { parseHtml } from '../src/parts/ParseHtml/ParseHtml.ts'
 import { sanitizeHtml } from '../src/parts/SanitizeHtml/SanitizeHtml.ts'
 import { toVirtualDom } from '../src/parts/ToVirtualDom/ToVirtualDom.ts'
 
+const createAttributes = (attributes: Readonly<Record<string, string>>): Record<string, string> => Object.assign(Object.create(null), attributes)
+
 test('decodeEntities should decode known HTML entities', () => {
   const result = decodeEntities('&lt;div&gt;Tom &amp; Jerry&nbsp;&quot;Hi&quot;&#39;!')
 
@@ -24,10 +26,12 @@ test('sanitizeHtml should remove script style and head tags', () => {
 test('parseAttributes should ignore event handlers and decode values', () => {
   const result = parseAttributes('<a href="https://example.com?a=1&amp;b=2" onclick="alert(1)" data-id="x">')
 
-  expect(result).toEqual({
-    'data-id': 'x',
-    href: 'https://example.com?a=1&b=2',
-  })
+  expect(result).toStrictEqual(
+    createAttributes({
+      'data-id': 'x',
+      href: 'https://example.com?a=1&b=2',
+    }),
+  )
 })
 
 test('parseHtml should return top-level nodes and ignore comments', () => {
@@ -53,37 +57,39 @@ test('normalizeUrl should keep only http(s) urls', () => {
 test('parseAttributes should support single quoted unquoted and boolean attributes', () => {
   const result = parseAttributes('<input VALUE=test title=\'Tom &amp; Jerry\' disabled readonly onFocus="x">')
 
-  expect(result).toEqual({
-    disabled: '',
-    readonly: '',
-    title: 'Tom & Jerry',
-    value: 'test',
-  })
+  expect(result).toStrictEqual(
+    createAttributes({
+      disabled: '',
+      readonly: '',
+      title: 'Tom & Jerry',
+      value: 'test',
+    }),
+  )
 })
 
 test('parseAttributes should return an empty object when there are no attributes', () => {
   const result = parseAttributes('<div>')
 
-  expect(result).toEqual(Object.create(null))
+  expect(result).toStrictEqual(Object.create(null))
 })
 
 test('parseHtml should return an empty array for empty input', () => {
   const result = parseHtml('')
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('parseHtml should handle void elements self closing tags and mismatched closing tags', () => {
   const result = parseHtml('<div><img src="https://example.com/image.png" /><br>Tom &amp; Jerry</span></div>')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       attributes: Object.create(null),
       children: [
         {
-          attributes: {
+          attributes: createAttributes({
             src: 'https://example.com/image.png',
-          },
+          }),
           children: [],
           tagName: 'img',
           type: 'element',
@@ -188,7 +194,7 @@ test('getElementAttributes should map and sanitize element attributes', () => {
     type: 'element',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     checked: true,
     className: 'x',
     disabled: false,
@@ -216,7 +222,7 @@ test('getElementAttributes should map the remaining supported attributes', () =>
     type: 'element',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     className: 'card',
     id: 'item-1',
     name: 'email',
@@ -241,7 +247,7 @@ test('getElementAttributes should treat present boolean attributes as true by de
     type: 'element',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     checked: true,
     disabled: true,
     readOnly: true,
@@ -259,7 +265,7 @@ test('getElementAttributes should return an empty object for unsupported attribu
     type: 'element',
   })
 
-  expect(result).toEqual({})
+  expect(result).toStrictEqual({})
 })
 
 test('toVirtualDom should flatten nodes in pre-order', () => {
@@ -277,7 +283,7 @@ test('toVirtualDom should flatten nodes in pre-order', () => {
     type: 'element',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'x',
     type: VirtualDomElements.Div,
